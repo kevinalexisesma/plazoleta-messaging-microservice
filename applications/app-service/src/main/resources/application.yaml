@@ -1,0 +1,34 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: "plazoletamessagingmicroservice"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+  mvc:
+    problemdetails:
+      enabled: true
+jwt:
+  secret: "${JWT_SECRET}"
+adapter:
+  sns:
+    region: "${AWS_REGION:us-east-1}"
+    endpoint: "${AWS_SNS_ENDPOINT:}"
+    api-call-timeout: "2s"
+    default-country-code: "${SMS_DEFAULT_COUNTRY_CODE:+57}"
+springdoc:
+  api-docs:
+    enabled: "${API_DOCS_ENABLED:true}"
+  swagger-ui:
+    enabled: "${API_DOCS_ENABLED:true}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
