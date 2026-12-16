@@ -16,7 +16,7 @@ adapter:
   sns:
     region: "${AWS_REGION:us-east-1}"
     endpoint: "${AWS_SNS_ENDPOINT:}"
-    api-call-timeout: "2s"
+    api-call-timeout: "4s"
     default-country-code: "${SMS_DEFAULT_COUNTRY_CODE:+57}"
 springdoc:
   api-docs:
